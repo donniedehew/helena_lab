@@ -1,0 +1,6 @@
+
+const pika=document.querySelector('.pika'),cursor=document.querySelector('.cursor');
+let tx=innerWidth*.5,ty=innerHeight*.56,x=tx-80,y=ty,lastMove=0,lastBall=0,previous=performance.now();
+function target(e){const now=performance.now();tx=e.clientX;ty=e.clientY-(e.pointerType==='touch'?cursor.clientHeight*.54:0);lastMove=now;cursor.style.transform='translate('+ (tx-cursor.clientWidth/2)+'px,'+(ty-cursor.clientHeight/2)+'px)';}
+cursor.style.transform='translate('+(tx-cursor.clientWidth/2)+'px,'+(ty-cursor.clientHeight/2)+'px)';onpointerdown=target;onpointermove=target;
+function frame(now){const dt=Math.min(.05,(now-previous)/1000);previous=now;const idle=now-lastMove>1600,w=pika.clientWidth,h=w*1.1;const gx=idle?innerWidth*(.5+.24*Math.sin(now/2300)):tx+(tx>innerWidth/2?-1:1)*w*.66,gy=idle?innerHeight*(.58+.15*Math.cos(now/3000)):ty;const dx=Math.max(w/2,Math.min(innerWidth-w/2,gx))-x,dy=Math.max(h/2,Math.min(innerHeight-h/2,gy))-y;x+=dx*(1-Math.exp(-4*dt));y+=dy*(1-Math.exp(-4*dt));const hop=Math.abs(Math.sin(now/145))*Math.min(8,Math.hypot(dx,dy)*.12);pika.style.transform='translate('+(x-w/2)+'px,'+(y-h/2-hop)+'px) rotate('+Math.max(-9,Math.min(9,dx*.09))+'deg)';requestAnimationFrame(frame)}requestAnimationFrame(frame)
